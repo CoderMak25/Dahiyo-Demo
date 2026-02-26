@@ -207,16 +207,16 @@ function MenuSection() {
 
                     {/* Bento Grid */}
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 auto-rows-auto">
-                        {/* Mango Paradise - Large 2x2 */}
+                        {/* Mango Paradise - Wide */}
                         <div
-                            className="col-span-2 row-span-2 flavor-card fade-up delay-2"
+                            className="col-span-2 flavor-card fade-up delay-2"
                             onClick={() => openModal('mango')}
                             onMouseMove={(e) => handleMouseMove(e, e.currentTarget)}
                             onMouseLeave={(e) => handleMouseLeave(e.currentTarget)}
                         >
                             <div
                                 className="card-inner glass-strong rounded-3xl p-6 md:p-8 h-full flex flex-col justify-between relative overflow-hidden"
-                                style={{ minHeight: '400px', border: '1px solid rgba(255,127,0,0.08)' }}
+                                style={{ minHeight: '160px', border: '1px solid rgba(255,127,0,0.08)' }}
                             >
                                 <div className="absolute inset-0 rounded-3xl" style={{ background: 'linear-gradient(135deg, rgba(255,200,50,0.08) 0%, rgba(255,127,0,0.04) 100%)', pointerEvents: 'none' }} />
                                 <div className="relative z-10">
@@ -269,7 +269,7 @@ function MenuSection() {
                                     <p className="font-fredoka text-sm mt-1" style={{ color: 'rgba(255,255,255,0.6)' }}>A tropical explosion of passion fruit and citrus.</p>
                                 </div>
                                 <div className="flavor-emoji" style={{ fontSize: '4rem', filter: 'drop-shadow(0 8px 20px rgba(0,0,0,0.15))' }}>🌅</div>
-                                <div className="flavor-overlay absolute inset-0 rounded-3xl flex items-center justify-center" style={{ background: 'rgba(0,0,0,0.25)' }}>
+                                <div className="flavor-overlay absolute inset-0 rounded-3xl flex items-end justify-start p-6 md:p-8" style={{ background: 'rgba(0,0,0,0.25)' }}>
                                     <span className="font-fredoka font-medium text-sm text-white flex items-center gap-2">
                                         <iconify-icon icon="solar:eye-linear" width="18"></iconify-icon>
                                         Discover this flavor

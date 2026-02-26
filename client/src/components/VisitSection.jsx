@@ -48,13 +48,13 @@ function VisitSection() {
                 <div className="grid grid-cols-1 lg:grid-cols-5 gap-6 items-start">
                     {/* Map Embed */}
                     <div
-                        className="lg:col-span-3 fade-up delay-3 rounded-3xl overflow-hidden shadow-xl"
-                        style={{ border: '1px solid rgba(255,127,0,0.1)', minHeight: '400px' }}
+                        className="lg:col-span-3 rounded-3xl overflow-hidden shadow-xl"
+                        style={{ border: '1px solid rgba(255,127,0,0.1)', minHeight: '320px' }}
                     >
                         <iframe
                             src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3762.123456789!2d72.81!3d19.47!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sGlobal+City+Virar!5e0!3m2!1sen!2sin!4v1234567890"
                             width="100%"
-                            height="400"
+                            height="320"
                             style={{ border: 0, filter: 'saturate(0.85) contrast(1.05) brightness(1.02)' }}
                             allowFullScreen=""
                             loading="lazy"
