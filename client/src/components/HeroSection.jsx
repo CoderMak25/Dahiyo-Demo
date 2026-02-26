@@ -14,6 +14,7 @@ function HeroSection() {
     const [dimensions, setDimensions] = useState({ width: 0, height: 0 });
     const [animationComplete, setAnimationComplete] = useState(false);
     const progressRef = useRef(0);
+    const lastTouchYRef = useRef(null);
 
     // Motion value for scroll progress (0 to 1)
     const scrollProgress = useMotionValue(0);
@@ -151,7 +152,7 @@ function HeroSection() {
             if (animationComplete) {
                 // If at top and scrolling up, re-enter animation
                 if (window.scrollY <= 0 && e.deltaY < 0) {
-                    e.preventDefault();
+                    if (e.cancelable) e.preventDefault();
                     setAnimationComplete(false);
                     progressRef.current = 1; // Start from end
                     scrollProgress.set(1);
@@ -160,7 +161,7 @@ function HeroSection() {
             }
 
             // Animation in progress - capture scroll
-            e.preventDefault();
+            if (e.cancelable) e.preventDefault();
 
             progressRef.current += e.deltaY * sensitivity;
             progressRef.current = Math.max(0, Math.min(1, progressRef.current));
@@ -173,23 +174,27 @@ function HeroSection() {
         };
 
         // Touch handling
-        let lastTouchY = 0;
-
         const handleTouchStart = (e) => {
-            lastTouchY = e.touches[0].clientY;
+            lastTouchYRef.current = e.touches[0].clientY;
         };
 
         const handleTouchMove = (e) => {
             const touchY = e.touches[0].clientY;
-            const deltaY = lastTouchY - touchY;
-            lastTouchY = touchY;
+
+            // Prevent massive scroll jumps if touchmove fires before touchstart after a re-render
+            if (lastTouchYRef.current === null) {
+                lastTouchYRef.current = touchY;
+            }
+
+            const deltaY = lastTouchYRef.current - touchY;
+            lastTouchYRef.current = touchY;
 
             // If hero is not visible, allow normal touch scroll
             if (!isHeroVisible()) return;
 
             if (animationComplete) {
                 if (window.scrollY <= 0 && deltaY < 0) {
-                    e.preventDefault();
+                    if (e.cancelable) e.preventDefault();
                     setAnimationComplete(false);
                     progressRef.current = 1;
                     scrollProgress.set(1);
@@ -197,7 +202,7 @@ function HeroSection() {
                 return;
             }
 
-            e.preventDefault();
+            if (e.cancelable) e.preventDefault();
 
             progressRef.current += deltaY * sensitivity * 1.5;
             progressRef.current = Math.max(0, Math.min(1, progressRef.current));
@@ -267,7 +272,8 @@ function HeroSection() {
                     position: animationComplete ? 'relative' : 'fixed',
                     top: 0,
                     left: 0,
-                    zIndex: animationComplete ? 1 : 40
+                    zIndex: animationComplete ? 1 : 40,
+                    touchAction: animationComplete ? 'auto' : 'none'
                 }}
             >
                 {/* Canvas Container */}
