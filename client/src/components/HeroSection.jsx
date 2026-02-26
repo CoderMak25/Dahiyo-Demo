@@ -129,13 +129,24 @@ function HeroSection() {
         return () => unsubscribe();
     }, [smoothProgress, images, isLoaded, renderFrame]);
 
-    // SCROLL CONTROL - Simplified and reliable
+    // Check if hero section is in viewport
+    const isHeroVisible = useCallback(() => {
+        const container = containerRef.current;
+        if (!container) return false;
+        const rect = container.getBoundingClientRect();
+        return rect.bottom > 0 && rect.top < window.innerHeight;
+    }, []);
+
+    // SCROLL CONTROL - Only intercept when hero is visible, never block navigation
     useEffect(() => {
         if (!isLoaded) return;
 
         const sensitivity = 0.0008;
 
         const handleWheel = (e) => {
+            // If hero is not visible or animation is done, allow normal scrolling
+            if (!isHeroVisible()) return;
+
             // Animation complete - allow normal scrolling
             if (animationComplete) {
                 // If at top and scrolling up, re-enter animation
@@ -173,6 +184,9 @@ function HeroSection() {
             const deltaY = lastTouchY - touchY;
             lastTouchY = touchY;
 
+            // If hero is not visible, allow normal touch scroll
+            if (!isHeroVisible()) return;
+
             if (animationComplete) {
                 if (window.scrollY <= 0 && deltaY < 0) {
                     e.preventDefault();
@@ -203,22 +217,19 @@ function HeroSection() {
             window.removeEventListener('touchstart', handleTouchStart);
             window.removeEventListener('touchmove', handleTouchMove);
         };
-    }, [isLoaded, animationComplete, scrollProgress]);
+    }, [isLoaded, animationComplete, scrollProgress, isHeroVisible]);
 
-    // Body overflow control
+    // Allow navigation clicks to bypass the pin at any time
     useEffect(() => {
-        if (!isLoaded) return;
-
-        if (animationComplete) {
-            document.body.style.overflow = '';
-        } else {
-            document.body.style.overflow = 'hidden';
-        }
-
-        return () => {
-            document.body.style.overflow = '';
+        const handleNavClick = () => {
+            // When a nav link is clicked, immediately release the pin
+            setAnimationComplete(true);
         };
-    }, [isLoaded, animationComplete]);
+
+        // Listen for hash changes (anchor links like #menu, #about, #visit)
+        window.addEventListener('hashchange', handleNavClick);
+        return () => window.removeEventListener('hashchange', handleNavClick);
+    }, []);
 
     // Trigger fade-up animations
     useEffect(() => {
@@ -333,7 +344,7 @@ function HeroSection() {
                                     WebkitBackgroundClip: 'text',
                                     WebkitTextFillColor: 'transparent',
                                     backgroundClip: 'text'
-                                }}>Happiness.</span>
+                                }}>Happiness</span>
                             </h1>
 
                             <p
